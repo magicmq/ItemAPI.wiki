@@ -2,21 +2,19 @@ ItemAPI is easy to use in your own plugins. The following guide describes how to
 
 # Add ItemAPI as a Dependency
 
-The first step is to add ItemAPI as a dependency in your project.
+The first step is to add ItemAPI as a dependency in your project. Since this is a library, it must also be **shaded** into your project.
 
 ## Maven
 
 Add the following repository:
-``` maven
-<repositories>
-    <repository>
-        <id>magicmq-repo</id>
-        <url>https://repo.magicmq.dev/repository/maven-releases/</url>
-    </repository>
-</repositories>
+```
+<repository>
+    <id>magicmq-repo</id>
+    <url>https://repo.magicmq.dev/repository/maven-releases/</url>
+</repository>
 ```
 Then, add the following dependency:
-``` maven
+```
 <dependency>
     <groupId>dev.magicmq</groupId>
     <artifactId>itemapi</artifactId>
@@ -25,22 +23,64 @@ Then, add the following dependency:
 ```
 Replace `{VERSION}` with the latest version shown on the [releases](https://github.com/magicmq/ItemAPI/releases) page.
 
+To shade ItemAPI into your plugin, use the `maven-shade-plugin`. Under the `plugins` section of the `build` section of your `pom.xml`, add the following:
+
+```
+<plugin>
+    <artifactId>maven-shade-plugin</artifactId>
+    <version>3.2.3</version>
+    <executions>
+        <execution>
+            <id>shade</id>
+            <phase>package</phase>
+            <goals>
+                <goal>shade</goal>
+            </goals>
+        </execution>
+    </executions>
+    <configuration>
+        <finalName>${project.name}-${project.version}</finalName>
+    </configuration>
+</plugin>
+```
+
 ## Gradle
 
 Add the following repository:
-``` groovy
+```
 repositories {
     ...
     magicmq-repo { url 'https://repo.magicmq.dev/repository/maven-releases/' }
 }
 ```
 Then, add the following dependency:
-``` groovy
+```
 dependencies {
-        implementation 'dev.magicmq.itemapi:{VERSION}'
+    ...  
+    compile 'dev.magicmq.itemapi:{VERSION}'
 }
 ```
 Replace `{VERSION}` with the latest version shown on the [releases](https://github.com/magicmq/ItemAPI/releases) page.
+
+To shade ItemAPI into your plugin, use the [shadow](https://github.com/johnrengelman/shadow) plugin. Under the `plugins` section of your `build.gradle`, add the plugin:
+
+```
+plugins {
+    ...
+    id 'com.github.johnrengelman.shadow' version '5.0.0'
+}
+```
+
+Next, add the following to the bottom of your `build.gradle`:
+
+```
+shadowJar {
+    baseName = project.name
+    version = project.version
+}
+```
+
+Now, to build your project with ItemAPI shaded into the plugin, execute the `shadowJar` task.
 
 # Loading a configuration file and parsing an item
 
