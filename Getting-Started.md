@@ -1,12 +1,10 @@
-# Getting Started
-
 ItemAPI is easy to use in your own plugins. The following guide describes how to get started with ItemAPI. More advanced usage is included in this wiki on subsequent pages. For all tutorials, we'll assume that you're using Bukkit's YAML API. Configurate is also supported and code examples would be the same except that you would use `ConfigurateConfigSection` instead of `BukkitConfigSection`.
 
-## Add ItemAPI as a Dependency
+# Add ItemAPI as a Dependency
 
 The first step is to add ItemAPI as a dependency in your project.
 
-### Maven
+## Maven
 
 Add the following repository:
 ``` maven
@@ -27,7 +25,7 @@ Then, add the following dependency:
 ```
 Replace `{VERSION}` with the latest version shown on the [releases](https://github.com/magicmq/ItemAPI/releases) page.
 
-### Gradle
+## Gradle
 
 Add the following repository:
 ``` groovy
@@ -44,7 +42,7 @@ dependencies {
 ```
 Replace `{VERSION}` with the latest version shown on the [releases](https://github.com/magicmq/ItemAPI/releases) page.
 
-## Loading a configuration file and parsing an item
+# Loading a configuration file and parsing an item
 
 Let's assume that the item we want to parse is located in your plugin's `config.yml` file. We will also assume that it is located in a config section called `test`. This is our item:
 
