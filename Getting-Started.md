@@ -46,7 +46,22 @@ Replace `{VERSION}` with the latest version shown on the [releases](https://gith
 
 ## Loading a configuration file and parsing an item
 
-Let's assume that the item we want to parse is located in your plugin's `config.yml` file. We will also assume that it is located in a config section called `test`. Because ItemAPI supports multiple configuration APIs, we'll need to use ItemAPI's configuration wrapper. Since it's assumed that you're using Bukkit's YAML API (and not Configurate), we'll use BukkitConfigSection:
+Let's assume that the item we want to parse is located in your plugin's `config.yml` file. We will also assume that it is located in a config section called `test`. This is our item:
+
+```
+test:
+  material: DIAMOND_SWORD
+  amount: 1
+  damage: 50
+  name: '&c&lTest Sword'
+  lore:
+    - '&6This is a test.'
+  enchantments:
+    - 'SHARPNESS:4'
+    - 'KNOCKBACK:2'
+```
+
+Because ItemAPI supports multiple configuration APIs, we'll need to use ItemAPI's configuration wrapper. Since it's assumed that you're using Bukkit's YAML API (and not Configurate), `BukkitConfigSection` will be used in this case:
 
 ```
 FileConfiguration config = this.getConfig();
