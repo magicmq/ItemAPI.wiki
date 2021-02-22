@@ -1,0 +1,1 @@
+Welcome to the ItemAPI wiki! The following describes how to use ItemAPI in your own plugins. If you are a user looking for how to define items in the ItemAPI format, see the [documentation](https://itemapi-documentation.readthedocs.io/en/latest/).
